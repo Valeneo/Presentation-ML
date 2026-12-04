@@ -1,46 +1,73 @@
 # Presentation ML
 
-Companion code for a class presentation on:
+**A miniature reproduction of three HIV drug-resistance machine-learning studies, on the
+same public clinical dataset their authors used.**
 
-Perez MF, Zhukova A, Doig R, Gascuel O, Colijn C. *Machine learning methods to decipher the
-evolutionary dynamics of microbial pathogens.* Trends in Microbiology, 2026.
-doi:10.1016/j.tim.2026.10.006
+Built for a class presentation on Perez *et al.*, *Trends in Microbiology* 2026,
+[*Machine learning methods to decipher the evolutionary dynamics of microbial pathogens*](https://doi.org/10.1016/j.tim.2026.10.006).
 
-Two things live here.
+| | |
+|---|---|
+| **Data** | Stanford HIV Drug Resistance Database — 2,171 clinical isolates, 8 protease inhibitors, laboratory-measured resistance |
+| **Reproduces** | Steiner 2020 (review ref 45) · Farquhar 2026 (ref 46) · Blassel 2021 (ref 6) |
+| **Compares** | ESM-2 protein language model embeddings vs plain mutation features |
+| **And** | a random split vs a relatedness-aware split — the test none of the three ran |
+| **Runs in** | 6 minutes on a laptop GPU, or on CPU with no GPU at all |
 
-## 1. [`hiv-resistance/`](hiv-resistance/) — a miniature of the studies the review cites
+### What it found
 
-A small, runnable reproduction of the HIV drug-resistance work behind three of the review's
-references, on the **same public dataset those authors used**: 2,171 clinical isolates from
-the Stanford HIV Drug Resistance Database, 8 protease inhibitors, laboratory-measured
-resistance.
+1. **The accuracy reproduces.** Mean AUC 0.97 across the eight drugs, where the cited
+   papers report 0.968.
+2. **The language model does not beat mutation counting.** 0.911 balanced accuracy for
+   ESM-2 against 0.906 for one-hot mutations, and it loses on AUC. A tie. This matches the
+   source: Farquhar's gain needed attention-weighted pooling, which this does not use.
+3. **The honest split changed nothing — a null result.** Holding out whole clusters of
+   near-identical sequences moved balanced accuracy by 0.002 on average. Reported as a
+   null rather than buried, with the likely reasons.
 
-It compares protein language model embeddings (ESM-2, from HuggingFace) against plain
-mutation features, under a random split and a sequence-similarity split, and reports
-balanced accuracy, AUC and Brier score with bootstrap confidence intervals.
+![random vs grouped split](hiv-resistance/results/split_gap.png)
 
-One command sets it up from a bare machine, GPU or no GPU:
+---
+
+## [`hiv-resistance/`](hiv-resistance/) — the project
 
 ```bash
-cd hiv-resistance && bash scripts/setup.sh
+git clone https://github.com/Valeneo/Presentation-ML.git
+cd Presentation-ML/hiv-resistance
+bash scripts/setup.sh      # detects your NVIDIA driver, picks the CUDA or CPU build,
+                           # downloads data and model, runs the tests
+source .venv/bin/activate
+python -m hivdr            # the full comparison -> results/
 ```
 
-Results, requirements and the full method are in [its README](hiv-resistance/README.md).
+**You do not need to install the CUDA toolkit or cuDNN** — the PyTorch wheel ships both.
+The only thing that must come from NVIDIA is the GPU driver, and without one it installs
+the CPU build and still works. Minimum: Python 3.9, 4 GB disk, 4 GB RAM.
 
-## 2. [`pathogen_ml_framework.R`](pathogen_ml_framework.R) — the teaching script
+Method, requirements, troubleshooting, per-drug results and the full reference list are in
+[its README](hiv-resistance/README.md).
 
-A single annotated R script, in the style of a lab practical, that shows the same ideas on
+## [`pathogen_ml_framework.R`](pathogen_ml_framework.R) — the teaching script
+
+A single annotated R script, in the style of a lab practical, showing the same ideas on
 simulated genomes: honest splits, baseline models, confidence intervals, and what data
-leakage does to a score. Open it in RStudio and run it block by block.
-
-Packages: `randomForest`, `e1071`, `pROC`.
+leakage does to a score when the dataset is built so that it bites.
 
 ```bash
-Rscript pathogen_ml_framework.R
+Rscript pathogen_ml_framework.R      # needs randomForest, e1071, pROC
 ```
 
 Everything you change is in the `SETTINGS` block at the top.
 
+## References
+
+Steiner MC et al. *Viruses* 2020;12:560. [doi](https://doi.org/10.3390/v12050560) ·
+Farquhar H. *Bioinformatics* 2026;42:btag260. [doi](https://doi.org/10.1093/bioinformatics/btag260) ·
+Blassel L et al. *PLoS Comput Biol* 2021;17:e1008873. [doi](https://doi.org/10.1371/journal.pcbi.1008873) ·
+Rhee SY et al. *Nucleic Acids Res* 2003;31:298 and *PNAS* 2006;103:17355 ·
+Lin Z et al. *Science* 2023;379:1123 (ESM-2).
+Full list with DOIs in [hiv-resistance/README.md](hiv-resistance/README.md#references).
+
 ## Licence
 
-MIT.
+MIT. Not for clinical use.
