@@ -265,6 +265,59 @@ config.yaml          everything tunable
   XGBoost baseline of 0.955. Do not expect this repo to show a pLM win.
 - Not for clinical use.
 
+## References
+
+Verified on PubMed; DOIs link to the source.
+
+**The review being presented**
+
+1. Perez MF, Zhukova A, Doig R, Gascuel O, Colijn C. Machine learning methods to decipher
+   the evolutionary dynamics of microbial pathogens. *Trends in Microbiology*. 2026.
+   [10.1016/j.tim.2026.10.006](https://doi.org/10.1016/j.tim.2026.10.006)
+
+**The three studies this project is a miniature of** (numbers are the review's own reference numbers)
+
+2. **[ref 45]** Steiner MC, Gibson KM, Crandall KA. Drug resistance prediction using deep
+   learning techniques on HIV-1 sequence data. *Viruses*. 2020;12(5):560.
+   [10.3390/v12050560](https://doi.org/10.3390/v12050560)
+   — the dataset and the fold-change > 3.5 resistance cutoff.
+
+3. **[ref 46]** Farquhar H. Protein language model embeddings improve HIV drug resistance
+   prediction: a comprehensive benchmark with attention-based interpretability.
+   *Bioinformatics*. 2026;42(5):btag260.
+   [10.1093/bioinformatics/btag260](https://doi.org/10.1093/bioinformatics/btag260)
+   — the pLM-against-mutation-encoding comparison, and the same 2,171 protease isolates.
+   Their code: [hayden-farquhar/HIV-ESM-2](https://github.com/hayden-farquhar/HIV-ESM-2).
+
+4. **[ref 6]** Blassel L, Tostevin A, Villabona-Arenas CJ, Peeters M, Hué S, Gascuel O.
+   Using machine learning and big data to explore the drug resistance landscape in HIV.
+   *PLoS Computational Biology*. 2021;17(8):e1008873.
+   [10.1371/journal.pcbi.1008873](https://doi.org/10.1371/journal.pcbi.1008873)
+   — the models (logistic regression, random forest), the metrics (balanced accuracy,
+   Brier score, bootstrap intervals), and the argument for splitting on relatedness.
+
+**The data**
+
+5. Rhee SY, Gonzales MJ, Kantor R, Betts BJ, Ravela J, Shafer RW. Human immunodeficiency
+   virus reverse transcriptase and protease sequence database. *Nucleic Acids Research*.
+   2003;31(1):298–303. [10.1093/nar/gkg100](https://doi.org/10.1093/nar/gkg100)
+
+6. Rhee SY, Taylor J, Wadhera G, Ben-Hur A, Brutlag DL, Shafer RW. Genotypic predictors of
+   human immunodeficiency virus type 1 drug resistance. *PNAS*. 2006;103(46):17355–60.
+   [10.1073/pnas.0607274103](https://doi.org/10.1073/pnas.0607274103)
+   — the genotype–phenotype dataset used here.
+
+**The model**
+
+7. Lin Z, Akin H, Rao R, Hie B, Zhu Z, Lu W, et al., Rives A. Evolutionary-scale prediction
+   of atomic-level protein structure with a language model. *Science*.
+   2023;379(6637):1123–1130. [10.1126/science.ade2574](https://doi.org/10.1126/science.ade2574)
+   — ESM-2. This repo uses the 35M checkpoint; Farquhar used 650M.
+
+Data is used under the Stanford HIVdb terms; see
+[hivdb.stanford.edu](https://hivdb.stanford.edu/pages/genopheno.dataset.html).
+
+
 ## Licence
 
 MIT, see `../LICENSE`.
