@@ -1,0 +1,171 @@
+cff-version: 1.2.0
+message: >-
+  This repository reproduces published work at small scale. If you use it, please cite the
+  original studies listed under `references` rather than this repository.
+title: "Presentation ML: a miniature reproduction of the HIV drug-resistance studies cited in Perez et al. 2026"
+abstract: >-
+  A small, runnable reproduction of three HIV-1 drug-resistance machine-learning studies
+  cited in Perez et al. 2026 (Trends in Microbiology), using the same public dataset those
+  authors used: 2,171 Stanford HIVdb protease isolates across 8 protease inhibitors. It
+  compares ESM-2 protein language model embeddings with one-hot mutation features under a
+  random and a relatedness-aware cross-validation split, scored with balanced accuracy,
+  AUC and Brier score with bootstrap confidence intervals.
+authors:
+  - family-names: Katala
+    given-names: Dhairya
+type: software
+license: MIT
+repository-code: "https://github.com/Valeneo/Presentation-ML"
+keywords:
+  - HIV
+  - drug resistance
+  - protein language model
+  - machine learning
+  - reproducibility
+
+references:
+  - type: article
+    title: "Machine learning methods to decipher the evolutionary dynamics of microbial pathogens"
+    authors:
+      - family-names: Perez
+        given-names: Matheus F.
+      - family-names: Zhukova
+        given-names: Anna
+      - family-names: Doig
+        given-names: Riley
+      - family-names: Gascuel
+        given-names: Olivier
+      - family-names: Colijn
+        given-names: Caroline
+    journal: "Trends in Microbiology"
+    year: 2026
+    doi: "10.1016/j.tim.2026.10.006"
+    notes: "The review this project accompanies."
+
+  - type: article
+    title: "Drug resistance prediction using deep learning techniques on HIV-1 sequence data"
+    authors:
+      - family-names: Steiner
+        given-names: Margaret C.
+      - family-names: Gibson
+        given-names: Keylie M.
+      - family-names: Crandall
+        given-names: Keith A.
+    journal: "Viruses"
+    year: 2020
+    volume: 12
+    issue: 5
+    start: 560
+    doi: "10.3390/v12050560"
+    notes: "Review ref 45. Source of the dataset and the fold-change > 3.5 resistance cutoff."
+
+  - type: article
+    title: "Protein language model embeddings improve HIV drug resistance prediction: a comprehensive benchmark with attention-based interpretability"
+    authors:
+      - family-names: Farquhar
+        given-names: Hayden
+    journal: "Bioinformatics"
+    year: 2026
+    volume: 42
+    issue: 5
+    doi: "10.1093/bioinformatics/btag260"
+    notes: >-
+      Review ref 46. Source of the protein language model versus mutation-encoding
+      comparison, and of the same 2,171 protease isolates. Their code:
+      https://github.com/hayden-farquhar/HIV-ESM-2
+
+  - type: article
+    title: "Using machine learning and big data to explore the drug resistance landscape in HIV"
+    authors:
+      - family-names: Blassel
+        given-names: Luc
+      - family-names: Tostevin
+        given-names: Anna
+      - family-names: Villabona-Arenas
+        given-names: Christian Julian
+      - family-names: Peeters
+        given-names: Martine
+      - family-names: Hué
+        given-names: Stéphane
+      - family-names: Gascuel
+        given-names: Olivier
+    journal: "PLoS Computational Biology"
+    year: 2021
+    volume: 17
+    issue: 8
+    start: e1008873
+    doi: "10.1371/journal.pcbi.1008873"
+    notes: >-
+      Review ref 6. Source of the classifiers (logistic regression, random forest), the
+      metrics (balanced accuracy, Brier score, bootstrap intervals) and the argument for
+      splitting on relatedness.
+
+  - type: article
+    title: "Human immunodeficiency virus reverse transcriptase and protease sequence database"
+    authors:
+      - family-names: Rhee
+        given-names: Soo-Yon
+      - family-names: Gonzales
+        given-names: Matthew J.
+      - family-names: Kantor
+        given-names: Rami
+      - family-names: Betts
+        given-names: Bradley J.
+      - family-names: Ravela
+        given-names: Jaideep
+      - family-names: Shafer
+        given-names: Robert W.
+    journal: "Nucleic Acids Research"
+    year: 2003
+    volume: 31
+    issue: 1
+    start: 298
+    end: 303
+    doi: "10.1093/nar/gkg100"
+    notes: "The Stanford HIV Drug Resistance Database."
+
+  - type: article
+    title: "Genotypic predictors of human immunodeficiency virus type 1 drug resistance"
+    authors:
+      - family-names: Rhee
+        given-names: Soo-Yon
+      - family-names: Taylor
+        given-names: Jonathan
+      - family-names: Wadhera
+        given-names: Gauhar
+      - family-names: Ben-Hur
+        given-names: Asa
+      - family-names: Brutlag
+        given-names: Douglas L.
+      - family-names: Shafer
+        given-names: Robert W.
+    journal: "Proceedings of the National Academy of Sciences"
+    year: 2006
+    volume: 103
+    issue: 46
+    start: 17355
+    end: 17360
+    doi: "10.1073/pnas.0607274103"
+    notes: "The genotype-phenotype dataset used here."
+
+  - type: article
+    title: "Evolutionary-scale prediction of atomic-level protein structure with a language model"
+    authors:
+      - family-names: Lin
+        given-names: Zeming
+      - family-names: Akin
+        given-names: Halil
+      - family-names: Rao
+        given-names: Roshan
+      - family-names: Hie
+        given-names: Brian
+      - family-names: Rives
+        given-names: Alexander
+    journal: "Science"
+    year: 2023
+    volume: 379
+    issue: 6637
+    start: 1123
+    end: 1130
+    doi: "10.1126/science.ade2574"
+    notes: "ESM-2. This repository uses the 35M checkpoint; Farquhar used 650M."
