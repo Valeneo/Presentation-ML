@@ -1,32 +1,46 @@
 # Presentation ML
 
-A small, tunable R script that predicts a yes/no trait (for example drug resistance) from pathogen SNP data. It accompanies a class presentation on:
+Companion code for a class presentation on:
 
-Perez MF, Zhukova A, Doig R, Gascuel O, Colijn C. *Machine learning methods to decipher the evolutionary dynamics of microbial pathogens.* Trends in Microbiology, 2026. doi:10.1016/j.tim.2026.10.006
+Perez MF, Zhukova A, Doig R, Gascuel O, Colijn C. *Machine learning methods to decipher the
+evolutionary dynamics of microbial pathogens.* Trends in Microbiology, 2026.
+doi:10.1016/j.tim.2026.10.006
 
-## What it does
-- Trains logistic regression, random forest and SVM (all in the paper's Box 1).
-- Scores them with a **random split** and an **honest lineage split** (whole lineages held out), so you can see how much a random split flatters the result (leakage).
-- Reports sensitivity, specificity, balanced accuracy, Brier score and AUC with bootstrap 95% confidence intervals.
-- Plots the gap and lists the SNPs the random forest found important.
+Two things live here.
 
-## Run
-Open `pathogen_ml_framework.R` in RStudio and run it block by block (Ctrl+Enter), or:
+## 1. [`hiv-resistance/`](hiv-resistance/) — a miniature of the studies the review cites
 
-    Rscript pathogen_ml_framework.R
+A small, runnable reproduction of the HIV drug-resistance work behind three of the review's
+references, on the **same public dataset those authors used**: 2,171 clinical isolates from
+the Stanford HIV Drug Resistance Database, 8 protease inhibitors, laboratory-measured
+resistance.
 
-Packages: `randomForest`, `e1071`, `pROC`. By default it uses simulated data, so it runs with no files.
+It compares protein language model embeddings (ESM-2, from HuggingFace) against plain
+mutation features, under a random split and a sequence-similarity split, and reports
+balanced accuracy, AUC and Brier score with bootstrap confidence intervals.
 
-## Tune
-Everything you change is in the `SETTINGS` block at the top: folds, trees, SVM cost, bootstrap size, threshold.
+One command sets it up from a bare machine, GPU or no GPU:
 
-## Use your own data
-Set `USE_OWN_DATA <- TRUE` and provide:
-- `features.csv`: one row per isolate (id in column 1), SNP columns coded 0/1.
-- `labels.csv`: columns `isolate`, `label` (0/1), `lineage` (clade, lineage or patient id).
+```bash
+cd hiv-resistance && bash scripts/setup.sh
+```
 
-## Limits
-The simulated data only demonstrate the mechanism; the numbers are not findings. Real labels need lab-confirmed phenotypes, and data licences and consent must be checked before sharing. Not for clinical use.
+Results, requirements and the full method are in [its README](hiv-resistance/README.md).
+
+## 2. [`pathogen_ml_framework.R`](pathogen_ml_framework.R) — the teaching script
+
+A single annotated R script, in the style of a lab practical, that shows the same ideas on
+simulated genomes: honest splits, baseline models, confidence intervals, and what data
+leakage does to a score. Open it in RStudio and run it block by block.
+
+Packages: `randomForest`, `e1071`, `pROC`.
+
+```bash
+Rscript pathogen_ml_framework.R
+```
+
+Everything you change is in the `SETTINGS` block at the top.
 
 ## Licence
+
 MIT.

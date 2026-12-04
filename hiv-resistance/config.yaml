@@ -1,0 +1,34 @@
+# Everything tunable lives here. Run:  python -m hivdr --config config.yaml
+
+paths:
+  raw: data/raw          # downloaded Stanford HIVdb files
+  cache: data/cache      # cached protein language model embeddings
+  results: results
+
+data:
+  gene: PI               # protease inhibitors (the dataset this repo ships support for)
+  fold_cutoff: 3.5       # Steiner 2020 (review ref 45) calls fold change > 3.5 resistant
+  force_download: false
+
+features:
+  sets: [onehot, esm2]           # onehot | esm2 | onehot+esm2
+  esm2_model: facebook/esm2_t12_35M_UR50D   # 130 MB; see README to scale up
+  batch_size: 32
+
+split:
+  strategies: [random, grouped]  # grouped keeps near-identical sequences on one side
+  max_differences: 2             # isolates within this many mutations form one group
+  n_splits: 5
+  seed: 0
+
+models:                          # two is enough for the point; see models.py for more
+  logistic_regression: {C: 1.0}
+  random_forest: {n_estimators: 200}
+
+evaluation:
+  bootstrap: 200                 # resamples for 95% confidence intervals
+
+report:                          # which cut of the results the figures show
+  model: random_forest
+  features: onehot
+  split: grouped
