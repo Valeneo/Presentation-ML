@@ -1,8 +1,7 @@
 data/raw/
 data/cache/
+results/
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-results/run.log
-results/environment.json

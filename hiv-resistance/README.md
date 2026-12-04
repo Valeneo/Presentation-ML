@@ -1,14 +1,14 @@
-# A miniature of the HIV drug-resistance studies the review cites
+# A miniature recreation of the HIV drug-resistance studies the review cites
 
 A small, runnable version of the machine-learning work behind three papers cited in
 Perez *et al.*, *Trends in Microbiology* 2026, *Machine learning methods to decipher the
 evolutionary dynamics of microbial pathogens* — built on the **same public dataset those
-authors used**, with the same task, smaller models, and one extra test they did not run.
+authors used**, with the same task and smaller models.
 
-It is a teaching-scale reproduction, not a replication of record. Every number it prints
-comes from a real run on real clinical data; none of it is simulated.
-
----
+**This is a worked example, not a study.** It makes no claims of its own and reports no
+findings. It exists to show that the pipeline in those papers can be rebuilt and run on an
+ordinary personal computer: real clinical data, a real protein language model, honest
+cross-validation, in a few minutes. Run it and you produce the numbers yourself.
 
 ## What the cited authors did, and what this does
 
@@ -26,84 +26,24 @@ The headline comparison — protein language model embeddings against plain muta
 features — is Farquhar's. The models and the metrics are Blassel's. The dataset and the
 fold-change cutoff are Steiner's.
 
-**The one thing none of the three did together.** Steiner and Farquhar both used random
-folds. Blassel split by subtype precisely because relatedness confounds the result. This
-repo runs both splits on the same data and measures the difference. On this dataset the
-difference turns out to be nil — see Results. A null result, reported as one.
+**Why both splits are included.** Steiner and Farquhar used random folds; Blassel split by
+subtype because relatedness can confound the result. Running both here lets you see for
+yourself what that choice does to the score on this dataset, rather than taking anyone's
+word for it — including mine. Whatever you get is the answer; I am not claiming one.
 
-## What it tests
+## What you can try with it
 
 1. **Do protein language model embeddings beat plain mutation features?** The review says
    results were "further improved by the use of pLM embeddings". Farquhar's own gain was
-   +0.013 AUC over an XGBoost baseline.
-2. **How much does an honest split change the answer?** Of the 2,171 isolates only about
-   1,680 are distinct at a 2-mutation tolerance, so near-identical sequences sit on both
-   sides of a random split.
+   +0.013 AUC over an XGBoost baseline — small, and dependent on attention-weighted
+   pooling, which this does not implement. Run it and see what plain mean pooling gives.
+2. **What does the split design do?** Of the 2,171 isolates only about 1,680 are distinct
+   at a 2-mutation tolerance, so near-identical sequences can sit on both sides of a
+   random split. Both splits are set up; compare them.
 
-
-## Results
-
-One run, 6 minutes, RTX 4060 laptop GPU. Out-of-fold estimates over 5 folds, 8 protease
-inhibitors, 2,171 isolates. Full table in `results/results.csv`.
-
-Mean over the eight drugs:
-
-| split | features | model | balanced accuracy | AUC | Brier |
-|---|---|---|---|---|---|
-| random | ESM-2 | logistic regression | 0.911 | 0.973 | 0.058 |
-| grouped | ESM-2 | logistic regression | 0.910 | 0.974 | 0.058 |
-| random | one-hot | random forest | 0.906 | 0.975 | 0.061 |
-| grouped | one-hot | logistic regression | 0.906 | 0.966 | 0.068 |
-| random | one-hot | logistic regression | 0.904 | 0.965 | 0.068 |
-| grouped | one-hot | random forest | 0.903 | 0.975 | 0.063 |
-| random | ESM-2 | random forest | 0.868 | 0.947 | 0.088 |
-| grouped | ESM-2 | random forest | 0.863 | 0.946 | 0.090 |
-
-Per drug, ESM-2 with logistic regression on the grouped split, with bootstrap 95% intervals:
-
-| drug | n | resistant | balanced accuracy | AUC | Brier |
-|---|---|---|---|---|---|
-| NFV | 2133 | 1187 | 0.949 (0.941–0.959) | 0.985 | 0.039 |
-| LPV | 1807 | 918 | 0.935 (0.924–0.945) | 0.984 | 0.047 |
-| IDV | 2098 | 1011 | 0.933 (0.920–0.943) | 0.983 | 0.051 |
-| SQV | 2084 | 869 | 0.930 (0.920–0.942) | 0.982 | 0.053 |
-| ATV | 1505 | 766 | 0.923 (0.908–0.936) | 0.978 | 0.057 |
-| DRV | 993 | 294 | 0.901 (0.875–0.920) | 0.975 | 0.061 |
-| FPV | 2052 | 851 | 0.896 (0.881–0.911) | 0.969 | 0.070 |
-| TPV | 1226 | 271 | 0.812 (0.781–0.834) | 0.935 | 0.089 |
-
-### Three things this found
-
-**1. The accuracy reproduces.** Mean AUC 0.97 sits where the cited papers report: Steiner's
-CNNs averaged 0.968 AUC on the protease set, Farquhar's attention-pooled ESM-2 averaged
-0.968 across all 18 drugs. A logistic regression on a 35M-parameter embedding gets there.
-The task is, at this scale, not hard.
-
-**2. The language model does not beat mutation counting.** Mean-pooled ESM-2 with logistic
-regression reaches 0.911 balanced accuracy against 0.906 for one-hot mutations with a
-random forest, and loses on AUC, 0.973 against 0.975. That is a tie, not an improvement.
-
-This is the expected result and it matches the source: Farquhar's own mean-pooled ESM-2
-with logistic regression scored 0.942 AUC, *below* their 0.955 XGBoost baseline. Their
-headline +0.013 came from attention-weighted pooling, which this repo does not implement.
-So the review's "results were further improved by the use of pLM embeddings" is true only
-for a particular pooling design, and the plain version of the idea buys nothing here.
-
-**3. The honest split changes nothing — a null result.** Holding out whole clusters of
-near-identical sequences moved balanced accuracy by 0.002 on average, at most 0.012.
-
-That was not what I expected, and it is worth stating plainly rather than burying. Two
-likely reasons: 2,171 isolates still contain 1,680 distinct groups at a 2-mutation
-tolerance, so most isolates have no near-twin to leak through; and protease resistance is
-driven by a short list of well-known mutations that recur in unrelated isolates, so
-removing relatives does not remove the signal.
-
-**It does not follow that split design never matters.** It means this dataset and this task
-are robust to it. A looser similarity threshold, a phylogeny-aware split, or a task where
-the signal really is lineage-specific could all behave differently. Steiner and Farquhar
-used random folds; on this evidence that choice did not cost them anything measurable.
-
-![random vs grouped split](results/split_gap.png)
+`python -m hivdr` writes `results/results.csv`, a summary table and two figures. That
+folder is not tracked in git: the output is yours, from your run, not something shipped
+with the repo.
 
 
 ## Requirements
@@ -192,7 +132,7 @@ The setup script is safe to run twice; it reuses what is already there.
 | dataset | 640 KB (downloaded once, cached) |
 | ESM-2 35M model | 130 MB (HuggingFace cache) |
 | embeddings cache | 4 MB |
-| full run | 6 minutes measured on an RTX 4060 laptop GPU |
+| full run | about 6 minutes on an RTX 4060 laptop GPU; longer on CPU |
 
 `make clean` removes the results and the embedding cache. The model lives in
 `~/.cache/huggingface` and is shared with any other project that uses it.
@@ -262,7 +202,10 @@ config.yaml          everything tunable
 - A single fold-change cutoff, as above.
 - Mean pooling over residues. Farquhar's gain depended on attention-weighted pooling;
   with mean pooling and logistic regression their ESM-2 AUC was 0.942, *below* their own
-  XGBoost baseline of 0.955. Do not expect this repo to show a pLM win.
+  XGBoost baseline of 0.955. So do not read a pLM win or loss here as evidence about
+  protein language models in general — it is evidence about mean pooling.
+- Nothing here is a result to cite. Scores from one cross-validated run on one dataset,
+  with a simplified label, are a demonstration that the method runs, not a finding.
 - Not for clinical use.
 
 ## References
